@@ -1,0 +1,9 @@
+venv/
+
+__pycache__/
+
+*.pyc
+.
+env
+
+python-3.10.11-amd64.exe

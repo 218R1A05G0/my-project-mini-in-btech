@@ -1,0 +1,80 @@
+{% extends 'main.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        <center><h1>Breast Cancer Predictor</h1></center>
+        <div class="card card-body" style="border: 5px solid black;">
+            <form class="form-horizontal" action="{{ url_for('predictPage') }}" method="POST">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input style="border: 2px solid pink;" class="form-control" type="text" name="texture_mean" placeholder="texture_mean">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input style="border: 2px solid pink;" class="form-control" type="text"  name="fractal_dimension_mean" placeholder="Fractal Dimension Mean" required="required" placeholder="fractal_dimension_mean">
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input style="border: 2px solid pink;" class="form-control" type="text" name="symmetry_mean" placeholder="symmetry_mean">
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input style="border: 2px solid pink;" class="form-control" type="text" name="smoothness_mean" placeholder="smoothness_mean">
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input style="border: 2px solid pink;" class="form-control" type="text" name="compactness_mean" placeholder="compactness_mean">
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input style="border: 2px solid pink;" class="form-control" type="text" name="texture_se" placeholder="texture_se">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input style="border: 2px solid pink;" class="form-control" type="text" name="smoothness_se" placeholder="smoothness_se">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input style="border: 2px solid pink;" class="form-control" type="text" name="symmetry_se" placeholder="symmetry_se">
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input style="border: 2px solid pink;" class="form-control" type="text" name="symmetry_worst" placeholder="symmetry_worst">
+                        </div>
+                    </div>
+                </div>
+
+            
+                
+                <div class="form-group">
+                    <input style="border: 2px solid blue;" class="form-control" type="hidden" name="disease" value="cancer">
+                </div>
+                <input type="submit" class="btn btn-info btn-block" value="Predict">
+            </form>
+        </div>
+    </div>
+    <div class="col-md-2"></div>
+</div>
+{% endblock %}

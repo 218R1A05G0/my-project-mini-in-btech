@@ -1,0 +1,11 @@
+
+# Malaria Dataset and Notebook link
+
+https://www.kaggle.com/code/gchan357/malaria-cell-images-class-by-cnn-f1-as-0-94-0-95
+
+
+#pneumonia Dataset and Notebook link
+
+https://www.kaggle.com/code/tolgadincer/pneumonia-detection-with-tensorflow
+
+

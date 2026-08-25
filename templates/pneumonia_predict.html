@@ -1,0 +1,158 @@
+{% extends 'main.html' %}
+{% block content %}
+<style>
+.blink_me {
+  animation: blinker 1s linear infinite;
+}
+
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
+</style>
+    <div class="row"  style="margin-bottom: 477px;">
+        <div class="col-md-3">
+            
+        </div>
+        <div class="col-md-6">
+            {% if pred == 1 %}
+                <div class="card card-body alert alert-danger">
+                    <center><b class="blink_me ">This X-Ray is predicted to have Pneumonia, Please Consult Doctor.</b></center>
+                    <h4>Pneumonia</h4>
+                    <p>Pneumonia is an infection that inflames the air sacs in one or both lungs. The air sacs may fill with fluid or pus (purulent material), causing cough with phlegm or pus, fever, chills, and difficulty breathing. A variety of organisms, including bacteria, viruses and fungi, can cause pneumonia.</p>
+                    <h5>Symptoms</h5>
+                    <ul>
+                        <li>Cough, which may produce greenish, yellow or even bloody mucus.</li>
+                        <li>Fever, sweating and shaking chills.</li>
+                        <li>Shortness of breath.</li>
+                        <li>Rapid, shallow breathing.</li>
+                    </ul>
+                </div>
+            {% else %}
+                <div class="card card-body alert alert-success">
+                    <center><b class="blink_me ">This X-Ray does not have Pneumonia.</b></center>
+                    <h4>Pneumonia</h4>
+                    <p>Pneumonia is an infection that inflames the air sacs in one or both lungs. The air sacs may fill with fluid or pus (purulent material), causing cough with phlegm or pus, fever, chills, and difficulty breathing. A variety of organisms, including bacteria, viruses and fungi, can cause pneumonia.</p>
+                    <h5>Symptoms</h5>
+                    <ul>
+                        <li>Cough, which may produce greenish, yellow or even bloody mucus.</li>
+                        <li>Fever, sweating and shaking chills.</li>
+                        <li>Shortness of breath.</li>
+                        <li>Rapid, shallow breathing.</li>
+                    </ul>
+                </div>
+            {% endif %}
+            <div class="row">
+                <div class="col-md-4"></div>
+                <div class="col-md-4"><a href="{{ url_for('pneumoniaPage') }}" class="btn btn-block btn-primary">Upload New</a></div>
+                <div class="col-md-4"></div>
+            </div>
+
+            <div class="row">
+                    <table class="table">
+                        <tr>
+                            <th>Dises Name</th>
+                            <th>Model Name</th>
+                            <th>Accuracy</th>
+                            <th></th>
+                        </tr>
+                        <tr>
+                            <td>Pneumonia</td>
+                            <td>CNN</td>
+                            <td>97%</td>
+                        </tr>
+                    </table>
+                    
+            </div>
+
+            <div class="row">
+              
+                <h3>Model Training and Detection Metrics</h3>
+                    <table class="table">
+                        <tr>
+                            <th></th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-Score</th>
+                            <th>Support</th>
+                        </tr>
+                        
+                        <tr>
+
+                        </tr>
+                        
+                        <tr>
+                            <td><b>NORMAL</b></td>
+                            <td>0.99</td>
+                            <td>0.97</td>
+                            <td>0.97</td>
+                            <td>270</td>
+                        </tr>
+
+                        <tr>
+                            <td><b>PNEUMONIA</b></td>
+                            <td>0.99</td>
+                            <td>0.98</td>
+                            <td>0.99</td>
+                            <td>777</td>
+                        </tr>
+                        
+                        <tr>
+                            <td><b>Accuaracy</b></td>
+                            <td></td>
+                            <td></td>
+                            <td>0.98</td>
+                            <td>1047</td>
+                        </tr>
+
+                        <tr>
+                            <td><b>Macro Average</b></td>
+                            <td>0.97</td>
+                            <td>0.98</td>
+                            <td>0.98</td>
+                            <td>1047</td>
+                        </tr>
+
+                        <tr>
+                            <td><b>Weighted Average</b></td>
+                            <td>0.98</td>
+                            <td>0.98</td>
+                            <td>0.98</td>
+                            <td>1047</td>
+                        </tr>
+                    </table>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4"></div>
+            <div class="col-md-4"><a href="{{ url_for('malariaPage') }}" class="btn btn-block btn-primary">Upload New</a></div>
+            <div class="col-md-4"></div>
+        </div>
+        <br>
+    <div class="row">
+        <h6>
+            We Trained and classified based on CNN Sequential Model because 
+            <ul>
+                <li>Ease of Use: Simple to implement and train, ideal for beginners.</li>
+                <li>Less Overhead: Minimal complexity in terms of connections and operations.</li>
+            </ul>
+        </h6>
+        <h6 style="background-color: rgb(185, 12, 12);color: white;">
+            We were not considering VGGNet, ResNet, Inception..models, because 
+            <ul>
+                <li>High Computational Cost: The deep architecture requires substantial computational resources and memory.</li>
+                <li>Lack of Flexibility: Uniform layer sizes and structures might not be optimal for all types of data or tasks.</li>
+                <li>Architectural Complexity: The modular design can be complex to implement and tune.</li>
+                <li>Less Intuitive: The reduction strategies can make it harder to understand compared to simpler architectures.</li>
+            </ul>
+        </h6>
+    </div>
+    </div>
+    
+        </div>
+       
+    </div>
+
+    
+{% endblock %}

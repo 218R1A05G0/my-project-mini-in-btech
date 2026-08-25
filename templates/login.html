@@ -1,0 +1,27 @@
+
+
+
+{% extends 'main1.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        {% from "includes/formhelpers.html" import render_field %}
+
+        <center><h1>User Login</h1></center>
+        <div class="card card-body" style="border: 5px solid black;">
+        <form method="POST">
+          {{ render_field(form.email, class="form-control") }}
+          {{ render_field(form.password, class="form-control") }}
+      
+          <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+      <br>
+    <a href="/register" class="btn btn-warning" style="width: fit-content;">Create a New Account!</a>
+    </div>
+</div>
+</div>
+
+
+
+{% endblock %}

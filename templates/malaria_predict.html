@@ -1,0 +1,148 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<style>
+    .blink_me {
+      animation: blinker 1s linear infinite;
+    }
+    
+    @keyframes blinker {
+      50% {
+        opacity: 0;
+      }
+    }
+</style>
+    <div class="row"  style="margin-bottom: 477px;">
+        <div class="col-md-3"></div>
+        <div class="col-md-6">
+            {% if pred == 1 %}
+                <div class="card card-body alert alert-danger">
+                    <center><b class="blink_me">This cell is an Infected Malerial Cell.</b></center>
+                    <h4>Malaria</h4>
+                    <p>Malaria is a mosquito-borne infectious disease that affects humans and other animals. Malaria causes symptoms that typically include fever, tiredness, vomiting, and headaches. In severe cases it can cause yellow skin, seizures, coma, or death. Symptoms usually begin ten to fifteen days after being bitten by an infected mosquito. If not properly treated, people may have recurrences of the disease months later.</p>
+                    <h5>Symptoms</h5>
+                    <ul>
+                        <li>Fever. This is the most common symptom.</li>
+                        <li>Chills</li>
+                        <li>Headache</li>
+                        <li>Nausea and vomiting</li>
+                    </ul>
+                </div>
+            {% else %}
+                <div class="card card-body alert alert-success">
+                    <center><b class="blink_me">This cell is not Infected.</b></center>
+                    <h4>Malaria</h4>
+                    <p>Malaria is a mosquito-borne infectious disease that affects humans and other animals. Malaria causes symptoms that typically include fever, tiredness, vomiting, and headaches. In severe cases it can cause yellow skin, seizures, coma, or death. Symptoms usually begin ten to fifteen days after being bitten by an infected mosquito. If not properly treated, people may have recurrences of the disease months later.</p>
+                    <h5>Symptoms</h5>
+                    <ul>
+                        <li>Fever. This is the most common symptom.</li>
+                        <li>Chills</li>
+                        <li>Headache</li>
+                        <li>Nausea and vomiting</li>
+                    </ul>
+                </div>
+            {% endif %}
+            <br>
+            <div class="row">
+                    <table class="table">
+                        <tr>
+                            <th>Dises Name</th>
+                            <th>Model Name</th>
+                            <th>Accuracy</th>
+                            <th></th>
+                        </tr>
+                        <tr>
+                            <td>Maleria</td>
+                            <td>CNN</td>
+                            <td><strong>96%</strong></td>
+                        </tr>
+                    </table>
+            </div>
+            <div class="row">
+              
+                    <h3>Model Training and Detection Metrics</h3>
+                        <table class="table">
+                            <tr>
+                                <th></th>
+                                <th>Precision</th>
+                                <th>Recall</th>
+                                <th>F1-Score</th>
+                                <th>Support</th>
+                            </tr>
+                            
+                            <tr>
+
+                            </tr>
+                            
+                            <tr>
+                                <td><b>0</b></td>
+                                <td>0.97</td>
+                                <td>0.92</td>
+                                <td>0.94</td>
+                                <td>4133</td>
+                            </tr>
+
+                            <tr>
+                                <td><b>1</b></td>
+                                <td>0.92</td>
+                                <td>0.98</td>
+                                <td>0.95</td>
+                                <td>4133</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><b>Accuaracy</b></td>
+                                <td></td>
+                                <td></td>
+                                <td>0.95</td>
+                                <td>8266</td>
+                            </tr>
+
+                            <tr>
+                                <td><b>Macro Average</b></td>
+                                <td>0.95</td>
+                                <td>0.95</td>
+                                <td>0.95</td>
+                                <td>8266</td>
+                            </tr>
+
+                            <tr>
+                                <td><b>Weighted Average</b></td>
+                                <td>0.95</td>
+                                <td>0.95</td>
+                                <td>0.95</td>
+                                <td>8266</td>
+                            </tr>
+                        </table>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4"></div>
+                <div class="col-md-4"><a href="{{ url_for('malariaPage') }}" class="btn btn-block btn-primary">Upload New</a></div>
+                <div class="col-md-4"></div>
+            </div>
+            <br>
+    <div class="row">
+        <h6>
+            We Trained and classified based on CNN Sequential Model because 
+            <ul>
+                <li>Ease of Use: Simple to implement and train, ideal for beginners.</li>
+                <li>Less Overhead: Minimal complexity in terms of connections and operations.</li>
+            </ul>
+        </h6>
+        <h6 style="background-color: rgb(185, 12, 12);color: white;">
+            We were not considering VGGNet, ResNet, Inception..models, because 
+            <ul>
+                <li>High Computational Cost: The deep architecture requires substantial computational resources and memory.</li>
+                <li>Lack of Flexibility: Uniform layer sizes and structures might not be optimal for all types of data or tasks.</li>
+                <li>Architectural Complexity: The modular design can be complex to implement and tune.</li>
+                <li>Less Intuitive: The reduction strategies can make it harder to understand compared to simpler architectures.</li>
+            </ul>
+        </h6>
+    </div>
+        </div>
+       
+        <div class="col-md-3"></div>
+    </div>
+    
+{% endblock %}

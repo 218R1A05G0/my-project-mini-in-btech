@@ -1,0 +1,9 @@
+{% extends 'main1.html' %}
+{% block content %}
+{% if message %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endif %}
+<div class="container">
+    <img src="{{url_for('static',filename='uploads/first.jpg')}}" alt="NO IAMAGE" width="1200" height="600"/>
+</div>
+{% endblock %}

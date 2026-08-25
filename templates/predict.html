@@ -1,0 +1,54 @@
+{% extends 'main.html' %}
+{% block content %}
+
+ 
+<script> 
+    $(function(){
+      $("#includedContent").load("static/uploads/disease/{{diseaseName}}.html"); 
+    });
+</script>
+    <div class="row"  style="margin-bottom: 477px;">
+        <div class="col-md-3"></div>
+        <div class="col-md-6">
+            
+            {% if pred == 1 %}
+                <div class="card card-body alert alert-danger">
+                    <center>Sorry! It's {{diseaseName}} Possitive Please consult DOCTOR.</center>
+                </div>
+                <br>
+                <div id="includedContent">
+
+                </div>
+            {% else %}
+                <div class="card card-body alert alert-success">
+                    <center>Great! You are HEALTHY and out of {{diseaseName}} Now.</center>
+                </div>
+                <br>
+                <div id="includedContent">
+
+                </div>
+            {% endif %}
+
+            <h3>Model Name and Accuracy</h3>
+                <table class="table">
+                    <tr>
+                        <th>Dises Name</th>
+                        <th>Model Name</th>
+                        <th>Accuracy</th>
+                        <th></th>
+                    </tr>
+                    <tr>
+                        <td>{{diseaseName}}</td>
+                        <td>RondomForestClassifier</td>
+                        <td>{{accuracy}}</td>
+                    </tr>
+                </table>
+            <div class="row">
+                <div class="col-md-4"></div>
+                <div class="col-md-4"><a href="{{diseaseName}}" class="btn btn-block btn-primary">Back to Home</a></div>
+                <div class="col-md-4"></div>
+            </div>
+        </div>
+        <div class="col-md-3"></div>
+    </div>
+{% endblock %}
